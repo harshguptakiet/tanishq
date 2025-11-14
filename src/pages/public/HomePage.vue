@@ -12,23 +12,26 @@
       <h1 class="text-center font-display text-4xl font-bold text-secondary">All Jewellery</h1>
     </section>
 
-    <!-- Kt quick categories with images from /public/purity -->
-    <section class="container mx-auto flex justify-center gap-12 px-4 pb-10">
-      <div
-        v-for="kt in ktCards"
-        :key="kt.label"
-        class="flex flex-col items-center text-center"
-      >
-        <button
-          class="group h-[180px] w-[180px] overflow-hidden border border-gray-200 bg-white transition hover:shadow-md"
-          @click="applyPurity(kt.filter)"
-          :aria-label="kt.label + ' purity filter'"
+    <!-- Kt quick categories with images from /public/purity (responsive) -->
+    <section class="container mx-auto px-4 pb-8">
+      <!-- Mobile: horizontal scroll; md+: 3-column grid -->
+      <div class="no-scrollbar -mx-2 flex gap-4 overflow-x-auto px-2 md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible">
+        <div
+          v-for="kt in ktCards"
+          :key="kt.label"
+          class="flex shrink-0 flex-col items-center text-center md:shrink"
         >
-          <img :src="kt.image" :alt="kt.label + ' Gold Purity'" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-        </button>
-        <div class="mt-2">
-          <div class="text-secondary text-base font-semibold">{{ kt.label }}</div>
-          <div class="text-xs font-medium text-muted">Gold Purity</div>
+          <button
+            class="group h-28 w-28 overflow-hidden rounded-lg border border-gray-200 bg-white transition hover:shadow-md sm:h-32 sm:w-32 md:h-40 md:w-40 lg:h-44 lg:w-44 md:rounded-xl"
+            @click="applyPurity(kt.filter)"
+            :aria-label="kt.label + ' purity filter'"
+          >
+            <img :src="kt.image" :alt="kt.label + ' Gold Purity'" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          </button>
+          <div class="mt-2">
+            <div class="text-secondary text-sm font-semibold sm:text-base">{{ kt.label }}</div>
+            <div class="text-[11px] font-medium text-muted sm:text-xs">Gold Purity</div>
+          </div>
         </div>
       </div>
     </section>

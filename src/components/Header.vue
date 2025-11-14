@@ -3,9 +3,8 @@
   <header class="sticky top-0 z-40 bg-white/95 shadow-sm backdrop-blur supports-[backdrop-filter]:bg-white/80">
     <div class="container mx-auto grid grid-cols-[auto_1fr_auto] items-center gap-4 px-4 py-3">
       <!-- Logo -->
-      <RouterLink to="/" class="flex items-center gap-2 font-display text-2xl font-semibold tracking-wide text-brand-700">
-        <span class="-mt-1 text-3xl leading-none">T</span>
-        <span class="tracking-tight">ANISHQ</span>
+      <RouterLink to="/" class="flex items-center font-display text-2xl font-semibold tracking-wide text-brand-700" aria-label="TANISHQ home">
+        <span class="tracking-tight">TANISHQ</span>
       </RouterLink>
       <!-- Center search -->
       <div class="flex items-center justify-center">
@@ -60,11 +59,29 @@
       </div>
       <!-- Login Modal mount -->
       <LoginModal :open="showLogin" @close="closeLogin" />
-      <!-- Mobile cart shortcut -->
-      <RouterLink to="/cart" class="relative ml-auto flex items-center rounded-full border border-gray-200 p-2 sm:hidden" aria-label="Cart">
-        <span class="material-symbols-outlined text-2xl">shopping_bag</span>
-        <span v-if="cartStore.totalItems" class="absolute -right-1 -top-1 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary-500 px-1 text-[11px] font-semibold text-white">{{ cartStore.totalItems }}</span>
-      </RouterLink>
+    </div>
+
+    <!-- Mobile actions row: show all buttons under search -->
+    <div class="container mx-auto border-t border-gray-100 px-4 pb-3 pt-2 sm:hidden">
+      <div class="flex items-center justify-between gap-2">
+        <RouterLink to="/" class="nav-icon" aria-label="Diamond">
+          <span class="material-symbols-outlined text-2xl">diamond</span>
+        </RouterLink>
+        <RouterLink to="/" class="nav-icon" aria-label="Collections">
+          <span class="material-symbols-outlined text-2xl">storefront</span>
+        </RouterLink>
+        <RouterLink to="/wishlist" class="relative nav-icon" aria-label="Wishlist">
+          <span class="material-symbols-outlined text-2xl">favorite</span>
+          <span v-if="wishlistStore.items.length" class="absolute -right-1 -top-1 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary-500 px-1 text-[11px] font-semibold text-white">{{ wishlistStore.items.length }}</span>
+        </RouterLink>
+        <button type="button" class="nav-icon" aria-label="Account" @click="openLogin()">
+          <span class="material-symbols-outlined text-2xl">person</span>
+        </button>
+        <RouterLink to="/cart" class="relative nav-icon" aria-label="Cart">
+          <span class="material-symbols-outlined text-2xl">shopping_bag</span>
+          <span v-if="cartStore.totalItems" class="absolute -right-1 -top-1 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary-500 px-1 text-[11px] font-semibold text-white">{{ cartStore.totalItems }}</span>
+        </RouterLink>
+      </div>
     </div>
   </header>
 </template>
@@ -75,8 +92,10 @@ import SearchBar from './SearchBar.vue'
 import { useCartStore } from '@/stores/useCartStore'
 import { onMounted, onBeforeUnmount, ref } from 'vue'
 import LoginModal from '@/components/LoginModal.vue'
+import { useWishlistStore } from '@/stores/useWishlistStore'
 
 const cartStore = useCartStore()
+const wishlistStore = useWishlistStore()
 
 // Emitted for backwards compatibility; currently no child triggers it.
 defineEmits(['book-appointment'])
